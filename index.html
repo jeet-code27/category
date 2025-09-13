@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Textiles Product Categories</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header p {
+            color: #7f8c8d;
+            font-size: 1.1em;
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .category {
+            background: linear-gradient(145deg, #ffffff, #f8f9fa);
+            border-radius: 15px;
+            padding: 25px;
+            border-left: 5px solid;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .category::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+            transform: translate(30px, -30px);
+        }
+        
+        .category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .category.table-covers { border-left-color: #e74c3c; }
+        .category.table-mats { border-left-color: #f39c12; }
+        .category.dining-covers { border-left-color: #27ae60; }
+        .category.bedsheets { border-left-color: #3498db; }
+        .category.cushion-covers { border-left-color: #9b59b6; }
+        .category.towel { border-left-color: #1abc9c; }
+        .category.door-mats { border-left-color: #e67e22; }
+        .category.organizers { border-left-color: #34495e; }
+        .category.table-runners { border-left-color: #ff6b6b; }
+        .category.sofa-covers { border-left-color: #4ecdc4; }
+        .category.comforter-blankets { border-left-color: #45b7d1; }
+        .category.curtains { border-left-color: #96ceb4; }
+        
+        .category-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .category-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 20px;
+            color: white;
+        }
+        
+        .table-covers .category-icon { background: #e74c3c; }
+        .table-mats .category-icon { background: #f39c12; }
+        .dining-covers .category-icon { background: #27ae60; }
+        .bedsheets .category-icon { background: #3498db; }
+        .cushion-covers .category-icon { background: #9b59b6; }
+        .towel .category-icon { background: #1abc9c; }
+        .door-mats .category-icon { background: #e67e22; }
+        .organizers .category-icon { background: #34495e; }
+        .table-runners .category-icon { background: #ff6b6b; }
+        .sofa-covers .category-icon { background: #4ecdc4; }
+        .comforter-blankets .category-icon { background: #45b7d1; }
+        .curtains .category-icon { background: #96ceb4; }
+        
+        .category-title {
+            color: #2c3e50;
+            font-size: 1.4em;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .subcategory {
+            margin-bottom: 15px;
+            background: rgba(52, 73, 94, 0.05);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 3px solid rgba(52, 73, 94, 0.2);
+        }
+        
+        .subcategory-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+        
+        .subcategory-items {
+            margin-left: 15px;
+        }
+        
+        .subcategory-item {
+            margin: 5px 0;
+            color: #555;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .subcategory-item::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #7f8c8d;
+        }
+        
+        .size-color {
+            color: #8e44ad;
+            font-style: italic;
+            font-size: 0.9em;
+        }
+        
+        .special-note {
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 10px;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+        
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .floating-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .floating-circle:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .floating-circle:nth-child(2) {
+            width: 60px;
+            height: 60px;
+            top: 60%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+        
+        .floating-circle:nth-child(3) {
+            width: 100px;
+            height: 100px;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        @media (max-width: 768px) {
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements">
+        <div class="floating-circle"></div>
+        <div class="floating-circle"></div>
+        <div class="floating-circle"></div>
+    </div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>🏠 Home Textiles Product Categories</h1>
+            <p>Complete Product Range with Sizes & Colors</p>
+        </div>
+        
+        <div class="categories-grid">
+            <!-- Table Covers -->
+            <div class="category table-covers">
+                <div class="category-header">
+                    <div class="category-icon">📋</div>
+                    <div class="category-title">Table Covers</div>
+                </div>
+                <div class="subcategory">
+                    <div class="subcategory-title">Plastic Covers</div>
+                    <div class="subcategory-items">
+                        <div class="subcategory-item">Without Border <span class="size-color">(Sizes & Colors)</span></div>
+                        <div class="subcategory-item">With Border <span class="size-color">(Sizes & Colors)</span></div>
+                    </div>
+                </div>
+                <div class="subcategory">
+                    <div class="subcategory-title">Fabric Covers</div>
+                    <div class="subcategory-items">
+                        <div class="subcategory-item"><span class="size-color">(Sizes & Colors)</span></div>
+                    </div>
+                </div>
+                <div class="subcategory">
+                    <div class="subcategory-title">Turkish Embroidery Covers</div>
+                    <div class="subcategory-items">
+                        <div class="subcategory-item"><span class="size-color">(Sizes & Colors)</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table Mats -->
+            <div class="category table-mats">
+                <div class="category-header">
+                    <div class="category-icon">🍽️</div>
+                    <div class="category-title">Table Mats</div>
+                </div>
+                <div class="subcategory">
+                    <div class="subcategory-title">Plastic Mats</div>
+                    <div class="subcategory-items">
+                        <div class="subcategory-item"><span class="size-color">(Pieces & Colors)</span></div>
+                    </div>
+                </div>
+                <div class="subcategory">
+                    <div class="subcategory-title">Turkish Embroidery Mats</div>
+                    <div class="subcategory-items">
+                        <div class="subcategory-item"><span class="size-color">(Pieces & Colors)</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dining Covers -->
+            <div class="category dining-covers">
+                <div class="category-header">
+                    <div class="category-icon">🍴</div>
+                    <div class="category-title">Dining Covers</div>
+                </div>
+                <div class="subcategory">
+                    <div class="subcategory-title">Plastic Covers</div>
+                    <div class="subcategory-items">
+                        <div class="subcategory-item">Without Border <span class="size-color">(Sizes & Colors)</span></div>
+                        <div class="subcategory-item">With Border <span class="size-color">(Sizes & Colors)</span></div>
+                    </div>
+                </div>
+                <div class="subcategory">
+                    <div class="subcategory-title">Fabric Covers</div>
+                    <div class="subcategory-items">
+                        <div class="subcategory-item"><span class="size-color">(Sizes & Colors)</span></div>
+                    </div>
+                </div>
+                <div class="subcategory">
+                    <div class="subcategory-title">Turkish Embroidery Covers</div>
+                    <div class="subcategory-items">
+                        <div class="subcategory-item"><span class="size-color">(Sizes & Colors)</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bedsheets -->
+            <div class="category bedsheets">
+                <div class="category-header">
+                    <div class="category-icon">🛏️</div>
+                    <div class="category-title">Bedsheets</div>
+                </div>
+                <div class="subcategory">
+                    <div class="subcategory-title">Jaipuri Bedsheets</div>
+                    <div class="subcategory-items">
+                        <div class="subcategory-item"><span class="size-color">(Sizes & Colors)</span></div>
+                    </div>
+                </div>
+                <div class="subcategory">
+                    <div class="subcategory-title">Cotton Bedsheets</div>
+                    <div class="subcategory-items">
+                        <div class="subcategory-item"><span class="size-color">(Sizes & Colors)</span></div>
+                    </div>
+                </div>
+                <div class="subcategory">
+                    <div class="subcategory-title">Glace Cotton Bedsheets</div>
+                    <div class="subcategory-items">
+                        <div class="subcategory-item"><span class="size-color">(Sizes & Colors)</span></div>
+                    </div>
+                </div>
+                <div class="subcategory">
+                    <div class="subcategory-title">Brand Bedsheets</div>
+                    <div class="subcategory-items">
+                        <div class="subcategory-item"><span class="size-color">(Sizes & Colors)</span></div>
+                    </div>
+                </div>
+                <div class="subcategory">
+                    <div class="subcategory-title">Bedcovers</div>
+                    <div class="subcategory-items">
+                        <div class="subcategory-item"><span class="size-color">(Sizes & Colors)</span></div>
+                    </div>
+                </div>
+                <div class="subcategory">
+                    <div class="subcategory-title">Comforter Sets</div>
+                    <div class="subcategory-items">
+                        <div class="subcategory-item"><span class="size-color">(Sizes & Colors)</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cushion Covers -->
+            <div class="category cushion-covers">
+                <div class="category-header">
+                    <div class="category-icon">🪑</div>
+                    <div class="category-title">Cushion Covers</div>
+                </div>
+                <div class="special-note">
+                    Available in 3 Standard Sizes: 16"×16", 24"×24", 12"×12"
+                </div>
+                <div class="subcategory">
+                    <div class="subcategory-title">Fancy Covers</div>
+                    <div class="subcategory-items">
+                        <div class="subcategory-item"><span class="size-color">(Sizes & Colors)</span></div>
+                    </div>
+                </div>
+                <div class="subcategory">
+                    <div class="subcategory-title">Cotton Covers</div>
+                    <div class="subcategory-items">
+                        <div class="subcategory-item"><span class="size-color">(Sizes & Colors)</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Towel -->
+            <div class="category towel">
+                <div class="category-header">
+                    <div class="category-icon">🏖️</div>
+                    <div class="category-title">Towels</div>
+                </div>
+                <div class="subcategory">
+                    <div class="subcategory-title">Hand Towel</div>
+                    <div class="subcategory-items">
+                        <div class="subcategory-item"><span class="size-color">(Colors & Sizes)</span></div>
+                    </div>
+                </div>
+                <div class="subcategory">
+                    <div class="subcategory-title">Body Towel</div>
+                    <div class="subcategory-items">
+                        <div class="subcategory-item"><span class="size-color">(Colors & Sizes)</span></div>
+                    </div>
+                </div>
+                <div class="subcategory">
+                    <div class="subcategory-title">Bathrobes</div>
+                    <div class="subcategory-items">
+                        <div class="subcategory-item">Men <span class="size-color">(Sizes & Colors)</span></div>
+                        <div class="subcategory-item">Women <span class="size-color">(Sizes & Colors)</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Door Mats & Carpets -->
+            <div class="category door-mats">
+                <div class="category-header">
+                    <div class="category-icon">🚪</div>
+                    <div class="category-title">Door Mats & Carpets</div>
+                </div>
+                <div class="subcategory">
+                    <div class="subcategory-title">Bathroom Mats</div>
+                    <div class="subcategory-items">
+                        <div class="subcategory-item"><span class="size-color">(Sizes & Colors)</span></div>
+                    </div>
+                </div>
+                <div class="subcategory">
+                    <div class="subcategory-title">Room Mats</div>
+                    <div class="subcategory-items">
+                        <div class="subcategory-item"><span class="size-color">(Sizes & Colors)</span></div>
+                    </div>
+                </div>
+                <div class="subcategory">
+                    <div class="subcategory-title">Carpets</div>
+                    <div class="subcategory-items">
+                        <div class="subcategory-item">Turkey Carpets <span class="size-color">(Sizes & Colors)</span></div>
+                        <div class="subcategory-item">Boho Carpets <span class="size-color">(Sizes & Colors)</span></div>
+                        <div class="subcategory-item">Hand Block Carpets <span class="size-color">(Sizes & Colors)</span></div>
+                        <div class="subcategory-item">Persian Cotton Carpets <span class="size-color">(Sizes & Colors)</span></div>
+                    </div>
+                </div>
+                <div class="subcategory">
+                    <div class="subcategory-title">Bedside Carpets</div>
+                    <div class="subcategory-items">
+                        <div class="subcategory-item"><span class="size-color">(Sizes & Colors)</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Organizers -->
+            <div class="category organizers">
+                <div class="category-header">
+                    <div class="category-icon">📦</div>
+                    <div class="category-title">Organizers</div>
+                </div>
+                <div class="subcategory">
+                    <div class="subcategory-title">Home Appliance Covers</div>
+                    <div class="subcategory-items">
+                        <div class="subcategory-item">Washing Machine Cover <span class="size-color">(Sizes & Colors)</span></div>
+                        <div class="subcategory-item">AC Cover <span class="size-color">(Sizes & Colors)</span></div>
+                    </div>
+                </div>
+                <div class="subcategory">
+                    <div class="subcategory-title">Storage Organizers</div>
+                    <div class="subcategory-items">
+                        <div class="subcategory-item">Wardrobe Organizer <span class="size-color">(Sizes & Colors)</span></div>
+                        <div class="subcategory-item">Blanket Covers <span class="size-color">(Sizes & Colors)</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table Runners -->
+            <div class="category table-runners">
+                <div class="category-header">
+                    <div class="category-icon">🏃</div>
+                    <div class="category-title">Table Runners</div>
+                </div>
+                <div class="subcategory">
+                    <div class="subcategory-title">Plastic Runners</div>
+                    <div class="subcategory-items">
+                        <div class="subcategory-item"><span class="size-color">(Sizes & Colors)</span></div>
+                    </div>
+                </div>
+                <div class="subcategory">
+                    <div class="subcategory-title">Fancy Runners</div>
+                    <div class="subcategory-items">
+                        <div class="subcategory-item"><span class="size-color">(Sizes & Colors)</span></div>
+                    </div>
+                </div>
+                <div class="subcategory">
+                    <div class="subcategory-title">Cotton Runners</div>
+                    <div class="subcategory-items">
+                        <div class="subcategory-item"><span class="size-color">(Sizes & Colors)</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sofa Covers -->
+            <div class="category sofa-covers">
+                <div class="category-header">
+                    <div class="category-icon">🛋️</div>
+                    <div class="category-title">Sofa Covers</div>
+                </div>
+                <div class="subcategory">
+                    <div class="subcategory-title">Premium Covers</div>
+                    <div class="subcategory-items">
+                        <div class="subcategory-item">Fitted Sofa Covers <span class="size-color">(Sizes & Colors)</span></div>
+                        <div class="subcategory-item">Rabbit Fur Sofa Covers <span class="size-color">(Sizes & Colors)</span></div>
+                        <div class="subcategory-item">Quilted Sofa Covers <span class="size-color">(Sizes & Colors)</span></div>
+                    </div>
+                </div>
+                <div class="subcategory">
+                    <div class="subcategory-title">Normal Sofa Covers</div>
+                    <div class="subcategory-items">
+                        <div class="subcategory-item"><span class="size-color">(Sizes & Colors)</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comforter & Blankets -->
+            <div class="category comforter-blankets">
+                <div class="category-header">
+                    <div class="category-icon">🛌</div>
+                    <div class="category-title">Comforter & Blankets</div>
+                </div>
+                <div class="subcategory">
+                    <div class="subcategory-title">Single Bed</div>
+                    <div class="subcategory-items">
+                        <div class="subcategory-item"><span class="size-color">(Sizes & Colors)</span></div>
+                    </div>
+                </div>
+                <div class="subcategory">
+                    <div class="subcategory-title">Double Bed</div>
+                    <div class="subcategory-items">
+                        <div class="subcategory-item"><span class="size-color">(Sizes & Colors)</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Curtains -->
+            <div class="category curtains">
+                <div class="category-header">
+                    <div class="category-icon">🪟</div>
+                    <div class="category-title">Curtains</div>
+                </div>
+                <div class="subcategory">
+                    <div class="subcategory-title">Hand Block Curtains</div>
+                    <div class="subcategory-items">
+                        <div class="subcategory-item"><span class="size-color">(Sizes & Colors)</span></div>
+                    </div>
+                </div>
+                <div class="subcategory">
+                    <div class="subcategory-title">Sheer Curtains</div>
+                    <div class="subcategory-items">
+                        <div class="subcategory-item"><span class="size-color">(Sizes & Colors)</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
